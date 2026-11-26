@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,26 +9,30 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body id="topo">
     <header class="topo">
-    <div class="logo">🌊 ODS 14 • Vida na Água</div>
-    <nav>
-        <a href="#objetivo">O Objetivo</a>
-        <a href="#ameacas">Ameaças</a>
-        <a href="#atitudes">Como Ajudar</a>
-        <a href="quiz">Desafio</a>
-    
-    </nav>
-</header>
+        <a href="#topo" class="logo" id="iii">🌊 ODS 14 • Vida na Água</a>
+        <nav>
+            <a href="#ob">O Objetivo</a>
+            <a href="#am">Ameaças</a>
+            <a href="#att">Como Ajudar</a>
+            <a href="#des">Desafio</a>
+        </nav>
+    </header>
+
     <h1>Objetivo de Desenvolvimento Sustentável-14</h1>
     <h2>VIDA NA ÁGUA</h2>
     <img src="./images.jpg" alt="Vida na Água">
+
     <h2>Os oceanos conectam vidas, unem continentes e sustentam nosso planeta. Preservar suas águas é proteger a vida
         marinha,
         cuidar da natureza e garantir um futuro melhor para todos. Afinal, proteger os oceanos é proteger a vida que nos
         conecta.</h2>
-    <button>Explore esse universo</button>
-    <button>Descubra como ajudar</button>
+
+    <button onclick="document.getElementById('obj').scrollIntoView({behavior: 'smooth'});"
+        >Explore esse universo</button>
+    <button onclick="document.getElementById('ajudar').scrollIntoView({behavior: 'smooth'});" >Descubra como ajudar</button>
+
     <div class="in">
         <div>
             <strong>14</strong>
@@ -35,167 +40,195 @@
         </div>
         <div class="ini"></div>
         <div>
-            <p> Um dos 17 Objetivos de Desenvolvimento da ONU</p>
+            <p>Um dos 17 Objetivos de Desenvolvimento da ONU</p>
         </div>
     </div>
 
-    <h3 id="ob"> CONHEÇA O OBJETIVO</h3>
+    <h3 id="ob" ><span id="obj">CONHEÇA O OBJETIVO</span></h3>
     <h2>A ODS 14 busca conservar e utilizar de forma sustentável os oceanos, mares e recursos marinhos, combatendo a
         poluição, protegendo a vida marinha e conscientizando
         as pessoas sobre a importância de preservar os oceanos para garantir o equilíbrio ambiental e um futuro melhor
         para todos.</h2>
+
     <div class="est">
         <div class="ests">
-            <div>
+        
                 <h2>71%</h2>
                 <p>da superfície da Terra é coberta por água</p>
             </div>
             <div class="ests">
-                <div>
+            
                     <h2>17 ODS</h2>
-                    <P> um plano global para um futuro melhor</P>
+                    <p>um plano global para um futuro melhor</p>
                 </div>
             </div>
         </div>
     </div>
+
     <div class="int">
         <div class="art">
             <h3>Vida em equilíbrio</h3>
-            <p>Proteger o mar é proteger o nosso futuro.</p>
+            <p class="frase-oceano">Proteger o mar é proteger o nosso futuro.</p>
         </div>
     </div>
+
     <div class="par" id="am">
         <h3>PRECISAMOS AGIR</h3>
-        <H2> O que ameaça a vida nos oceanos?</H2>
+        <h2>O que ameaça a vida nos oceanos?</h2>
         <p>Conhecer os desafios é o primeiro passo para transformar preocupação em atitude.</p>
     </div>
 
-
     <div class="car">
-        <!--Primeiro Card-->
         <article class="card">
             <img src="./lixo.jpg" alt="Poluição marinha">
-
             <div class="cardbd">
                 <span>♻️</span>
                 <h3>Poluição marinha</h3>
-                <p>Plásticos, resíduos e substâncias poluentes prejudicam os habitats e colocam animais marinhos em
-                    ricos.</p>
+                <p>Plásticos, resíduos e substâncias poluentes prejudicam os habitats e colocam animais marinhos em riscos.</p>
             </div>
         </article>
-        <!--SEGUNDO CARD-->
+
         <article class="card">
-            <img src="./freepik-92124350.jpg" alt="Degradação de recurso de coral">
+            <img src="./freepik-92124350.jpg" alt="Degradação de recifes de coral">
             <div class="cardbd">
                 <span>🌿</span>
                 <h3>Degradação dos recifes</h3>
-                <p>O aquecimento e outras pressões ambientais podem danificar os recifes, que abrigam muitas
-                    espécies.</p>
+                <p>O aquecimento e outras pressões ambientais podem danificar os recifes, que abrigam muitas espécies.</p>
             </div>
         </article>
-        <!--TERCEIRO CARD-->
+
         <article class="card">
             <img src="./pesca.jpg" alt="Pesca excessiva nos oceanos">
             <div class="cardbd">
                 <span>🐟</span>
                 <h3>Pesca excessiva</h3>
-                <p>A pesca descontrolada ameaça espéciese desequilibra os ecossistemas marinhos. </p>
+                <p>A pesca descontrolada ameaça espécies e desequilibra os ecossistemas marinhos.</p>
             </div>
         </article>
     </div>
 
-    </div>
     <div class="par">
-        <h3> BIODIVERSIDADE</h3>
+        <h3>BIODIVERSIDADE</h3>
         <h2>Um mundo inteiro abaixo da superfície.</h2>
-        <p>Dos recifes coloridos às águas profundas, cada forma de vida tem um papel importante no equilíbrio marinho.
-        </p>
+        <p>Dos recifes coloridos às águas profundas, cada forma de vida tem um papel importante no equilíbrio marinho.</p>
     </div>
+
     <div class="cards">
-        <!--PRIMEIRO CARD-->
         <article class="card">
             <h3>Recifes de coral</h3>
             <p>Ecossistemas cheios de vida e diversidade.</p>
         </article>
-        <!--SEGUNDO CARD-->
+
         <article class="card">
             <h3>Tartarugas marinhas</h3>
-            <p>Animais que dependem de oceanos saudáveis. </p>
+            <p>Animais que dependem de oceanos saudáveis.</p>
         </article>
-        <!--TERCEIRO CARD-->
+
         <article class="card">
             <h3>Golfinhos e baleias</h3>
             <p>Gigantes viajantes dos mares.</p>
         </article>
-        <!--QUARTO CARD-->
+
         <article class="card">
             <h3>Peixes e outras espécies</h3>
             <p>Uma rede de vida que mantém o oceano vivo.</p>
         </article>
     </div>
-    </div>
-    </div>
+
     <div class="par" id="att">
         <h3>PEQUENAS ATITUDES, GRANDES IMPACTOS</h3>
-        <H2>O que você pode fazer pelo oceano?</H2>
-        <p>Não é preciso morar oerto da praia para ajudar. Nossas escolhas do dia a dia também chegam ao mar.</p>
+        <h2 id="ajudar">O que você pode fazer pelo oceano?</h2>
+        <p>Não é preciso morar perto da praia para ajudar. Nossas escolhas do dia a dia também chegam ao mar.</p>
     </div>
+
     <div class="listaat">
         <div class="at">
             <span class="numero">01</span>
-            <div><h3>Reduza o plástico descartável</h3>
-            <p>Prefira itens reutilizáveis e evite desperdícios.</p></div>
-        </div>
-        <div>
-            
-        </div>
-    </div>
-    <div class="at">
-        <span class="numero">02</span>
-        <div>
-            <h3>Descarte o lixo corretamente</h3>
-            <p>Separe recicláveis e nunca deixe resíduos na natureza.</p>
+            <div>
+                <h3>Reduza o plástico descartável</h3>
+                <p>Prefira itens reutilizáveis e evite desperdícios.</p>
+            </div>
         </div>
 
-    </div>
-    </div>
-    <div class="at">
-        <span class="numero">03</span>
-        <div>
-            <h3>Respeite a vida marinha</h3>
-            <p>Não toque, alimente ou retire animais e organismos de seus habitats.</p>
+        <div class="at">
+            <span class="numero">02</span>
+            <div>
+                <h3>Descarte o lixo corretamente</h3>
+                <p>Separe recicláveis e nunca deixe resíduos na natureza.</p>
+            </div>
+        </div>
+
+        <div class="at">
+            <span class="numero">03</span>
+            <div>
+                <h3>Respeite a vida marinha</h3>
+                <p>Não toque, alimente ou retire animais e organismos de seus habitats.</p>
+            </div>
+        </div>
+
+        <div class="at">
+            <span class="numero">04</span>
+            <div>
+                <h3>Compartilhe informações</h3>
+                <p>Converse sobre conservação e incentive atitudes responsáveis.</p>
+            </div>
         </div>
     </div>
-    <div class="at">
-        <span class="numero">04</span>
-        <div>
-            <h3>Compartilhe informações</h3>
-            <p>Converse sobre conservação e incentive atitudes responsáveis.</p>
-        </div>
-    </div>
-    </div>
+
     <div class="par">
         <h3>APRENDA BRINCANDO</h3>
-        <H2>Desafio do oceano🌊</H2>
-        <p> Teste o que você aprendeu sobre a ODS 14</p>
+        <h2>Desafio do oceano🌊</h2>
+        <p>Teste o que você aprendeu sobre a ODS 14</p>
     </div>
+
     <div class="quiz" id="des">
         <h2>Qual é o principal objetivo da ODS 14?</h2>
         <div class="alter">
             <button onclick="verificarResposta(this, false)">
-                Aumentar a exploração dos recursos marinhos.</button>
-            <button onclick="verificarResposta(this,false)">
-                Conservar e utilizar sustentavelmente os oceanos e mares. </button>
-            <button onclick="verificarResposta(this,false)">
-                Proibir todas as atividades humanas nas praias. </button>
-
+                Aumentar a exploração dos recursos marinhos.
+            </button>
+            <button onclick="verificarResposta(this, false)">
+                Conservar e utilizar sustentavelmente os oceanos e mares.
+            </button>
+            <button onclick="verificarResposta(this, false)">
+                Proibir todas as atividades humanas nas praias.
+            </button>
         </div>
-        <p id="resultado">Escolha uma respostas para descobrir!</p>
+        <p id="resultado">Escolha uma resposta para descobrir!</p>
     </div>
 
+<footer class="rodape">
+    <div class="rodape-conteudo">
 
+        <div class="rodape-logo">
+            <h2>🌊 ODS 14</h2>
+            <h3>Vida na Água</h3>
+            <p>Proteger os oceanos é preservar a vida que conecta o nosso planeta.</p>
+        </div>
+
+        <div class="rodape-links">
+            <h3>Navegação</h3>
+            <a href="#obj">Conheça o objetivo</a>
+            <a href="#ajudar">Como ajudar</a>
+            <a href="#desafio">Desafio</a>
+        </div>
+
+        <div class="rodape-contato">
+            <h3>Minhas informações</h3>
+            <p><strong>Nome:</strong> Sofia Oliveira Silva</p>
+
+            
+            <p><strong>E-mail:</strong> sofiamps444@gmail.com</p>
+        </div>
+
+    </div>
+
+    <div class="rodape-final">
+        <p>🌎 Cuidar dos oceanos é cuidar do nosso futuro.</p>
+        <span>© 2026 • ODS 14 — Vida na Água</span>
+    </div>
+</footer>
 
 
 </body>
-
 </html>
