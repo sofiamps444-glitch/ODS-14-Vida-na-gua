@@ -684,3 +684,23 @@ body > h2:nth-of-type(3) {
         height: 2px;
     }
 }
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* Coloca o 4º card ("Peixes e outras espécies") embaixo do 2º card ("Tartarugas marinhas") */
+.cards .card:nth-child(4) {
+    grid-column: 2;
+}
+
+@media (max-width: 768px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .cards .card:nth-child(4) {
+        grid-column: auto;
+    }
+}

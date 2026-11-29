@@ -6,13 +6,145 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ODS 14</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* Barra de progresso de leitura no topo */
+        .barra-progresso-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.12);
+            z-index: 9999;
+        }
+
+        .barra-progresso {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #38bdf8, #22d3ee, #4ade80);
+            transition: width 0.1s ease-out;
+        }
+
+        /* Destaque suave ao passar o mouse nos cards */
+        .car .card,
+        .cards .card,
+        .at {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .car .card:hover,
+        .cards .card:hover,
+        .at:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
+        }
+
+        /* Bloco "Você sabia?" */
+        .curiosidade-box {
+            max-width: 820px;
+            margin: 36px auto;
+            padding: 22px 26px;
+            border-radius: 16px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+        }
+
+        .curiosidade-topo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .curiosidade-tag {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #38bdf8;
+        }
+
+        .curiosidade-texto {
+            margin: 0 0 14px 0;
+            line-height: 1.6;
+        }
+
+        .btn-curiosidade {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            background: rgba(15, 23, 42, 0.65);
+            color: #e0f2fe;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-curiosidade:hover {
+            background: rgba(56, 189, 248, 0.25);
+            transform: translateY(-2px);
+        }
+
+        /* Placar final do desafio */
+        .placar-desafio {
+            max-width: 820px;
+            margin: 28px auto 48px auto;
+            padding: 24px;
+            border-radius: 16px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            text-align: center;
+        }
+
+        .placar-desafio h3 {
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .placar-desafio p {
+            margin: 0 0 16px 0;
+            line-height: 1.5;
+        }
+
+        .btn-reiniciar-quiz {
+            padding: 10px 18px;
+            border-radius: 8px;
+            border: none;
+            background: #0284c7;
+            color: #ffffff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .btn-reiniciar-quiz:hover {
+            background: #0369a1;
+        }
+
+        /* Link do GitHub no rodapé */
+        .rodape-contato a {
+            color: #d5e8f5;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .rodape-contato a:hover {
+            color: #38bdf8;
+        }
+    </style>
 </head>
 
 <body id="topo">
+    <div class="barra-progresso-container" aria-hidden="true">
+        <div class="barra-progresso" id="barraProgresso"></div>
+    </div>
+
     <header class="topo">
         <a href="#topo" class="logo" id="iii">🌊 ODS 14 • Vida na Água</a>
         <nav>
-            <a href="#ob">O Objetivo</a>
+            <a href="#ob">Objetivo</a>
             <a href="#am">Ameaças</a>
             <a href="#att">Como Ajudar</a>
             <a href="#des">Desafio</a>
@@ -66,6 +198,16 @@
             <p class="frase-oceano">Proteger o mar é proteger o nosso futuro.</p>
         </div>
     </div>
+
+    <section class="curiosidade-box" aria-label="Curiosidade sobre os oceanos">
+        <div class="curiosidade-topo">
+            <span class="curiosidade-tag">💡 Você sabia?</span>
+            <button type="button" class="btn-curiosidade" id="btnProximaCuriosidade">Nova curiosidade</button>
+        </div>
+        <p class="curiosidade-texto" id="textoCuriosidade">
+            Embora os recifes de coral cubram menos de 1% do fundo do oceano, eles abrigam cerca de 25% de todas as espécies marinhas conhecidas.
+        </p>
+    </section>
 
     <div class="par" id="am">
         <h3>PRECISAMOS AGIR</h3>
@@ -244,6 +386,15 @@
         <p id="resultado-4"></p>
     </div>
 
+    <!-- Placar final do desafio -->
+    <section class="placar-desafio" id="placarDesafio" aria-live="polite">
+        <h3 id="tituloPlacar">Seu placar no desafio</h3>
+        <p id="mensagemPlacar">Responda às 4 perguntas acima para ver sua pontuação final.</p>
+        <button type="button" class="btn-reiniciar-quiz" id="btnReiniciarQuiz" style="display: none;">
+            Refazer desafio
+        </button>
+    </section>
+
     <footer class="rodape">
         <div class="rodape-conteudo">
 
@@ -264,6 +415,7 @@
                 <h3>Minhas informações</h3>
                 <p><strong>Nome:</strong> Sofia Oliveira Silva</p>
                 <p><strong>E-mail:</strong> sofiamps444@gmail.com</p>
+                <p><strong>GitHub:</strong> <a href="https://github.com/sofiamps444-glitch" target="_blank" rel="noopener noreferrer">github.com/sofiamps444-glitch</a></p>
             </div>
 
         </div>
@@ -275,43 +427,133 @@
     </footer>
 
     <script>
-    document.addEventListener('click', function (e) {
-        const botao = e.target.closest('.quiz .alter button');
-        if (!botao) return;
+        // Barra de progresso da leitura
+        const barraProgresso = document.getElementById('barraProgresso');
+        function atualizarBarraProgresso() {
+            const alturaTotal = document.documentElement.scrollHeight - window.innerHeight;
+            const porcentagem = alturaTotal > 0 ? (window.scrollY / alturaTotal) * 100 : 0;
+            barraProgresso.style.width = Math.min(100, Math.max(0, porcentagem)) + '%';
+        }
+        window.addEventListener('scroll', atualizarBarraProgresso, { passive: true });
+        atualizarBarraProgresso();
 
-        const quiz = botao.closest('.quiz');
-        const botoes = quiz.querySelectorAll('.alter button');
-        const resultado = quiz.querySelector('p[id^="resultado"]');
-        const acertou = botao.getAttribute('data-correta') === 'true';
+        // Curiosidades rotativas ("Você sabia?")
+        const curiosidades = [
+            'Embora os recifes de coral cubram menos de 1% do fundo do oceano, eles abrigam cerca de 25% de todas as espécies marinhas conhecidas.',
+            'Os oceanos produzem mais da metade do oxigênio que respiramos e absorvem grande parte do excesso de calor do planeta.',
+            'Tartarugas marinhas costumam retornar à mesma praia onde nasceram para botar seus ovos após décadas viajando pelo mar.',
+            'Um canudo ou sacola plástica descartada na rua pode ser levada pela chuva até rios e chegar ao oceano, prejudicando a fauna marinha.'
+        ];
+        let indiceCuriosidade = 0;
+        const textoCuriosidade = document.getElementById('textoCuriosidade');
+        const btnProximaCuriosidade = document.getElementById('btnProximaCuriosidade');
 
-        botoes.forEach((btn) => {
-            btn.classList.remove('correta', 'incorreta');
-            btn.style.removeProperty('background');
-            btn.style.removeProperty('background-color');
-            btn.style.removeProperty('border-color');
-            btn.style.removeProperty('color');
+        btnProximaCuriosidade.addEventListener('click', function () {
+            indiceCuriosidade = (indiceCuriosidade + 1) % curiosidades.length;
+            textoCuriosidade.textContent = curiosidades[indiceCuriosidade];
         });
 
-        if (acertou) {
-            botao.classList.add('correta');
-            botao.style.setProperty('background-color', '#16a34a', 'important');
-            botao.style.setProperty('border-color', '#4ade80', 'important');
-            botao.style.setProperty('color', '#ffffff', 'important');
-            if (resultado) {
-                resultado.textContent = 'Resposta correta!';
-                resultado.style.color = '#4ade80';
+        // Quizzes + Placar final
+        const quizzes = document.querySelectorAll('.quiz');
+        const respostasPorQuiz = new Map();
+        const tituloPlacar = document.getElementById('tituloPlacar');
+        const mensagemPlacar = document.getElementById('mensagemPlacar');
+        const btnReiniciarQuiz = document.getElementById('btnReiniciarQuiz');
+
+        function atualizarPlacar() {
+            const total = quizzes.length;
+            const respondidas = respostasPorQuiz.size;
+            let acertos = 0;
+
+            respostasPorQuiz.forEach((acertou) => {
+                if (acertou) acertos += 1;
+            });
+
+            if (respondidas === 0) {
+                tituloPlacar.textContent = 'Seu placar no desafio';
+                mensagemPlacar.textContent = `Responda às ${total} perguntas acima para ver sua pontuação final.`;
+                btnReiniciarQuiz.style.display = 'none';
+                return;
             }
-        } else {
-            botao.classList.add('incorreta');
-            botao.style.setProperty('background-color', '#dc2626', 'important');
-            botao.style.setProperty('border-color', '#f87171', 'important');
-            botao.style.setProperty('color', '#ffffff', 'important');
-            if (resultado) {
-                resultado.textContent = 'Resposta incorreta. Tente novamente!';
-                resultado.style.color = '#f87171';
+
+            if (respondidas < total) {
+                tituloPlacar.textContent = `Progresso: ${respondidas} de ${total} respondidas`;
+                mensagemPlacar.textContent = `Você acertou ${acertos} até agora. Responda todas as perguntas para ver o resultado completo!`;
+                btnReiniciarQuiz.style.display = 'inline-block';
+                return;
+            }
+
+            tituloPlacar.textContent = `Pontuação final: ${acertos} de ${total}`;
+            btnReiniciarQuiz.style.display = 'inline-block';
+
+            if (acertos === total) {
+                mensagemPlacar.textContent = 'Excelente! Você acertou tudo e mandou muito bem na defesa da ODS 14!';
+            } else if (acertos >= 2) {
+                mensagemPlacar.textContent = 'Muito bom! Você já sabe bastante sobre a proteção dos oceanos.';
+            } else {
+                mensagemPlacar.textContent = 'Boa tentativa! Revise as dicas pelo site e tente novamente para melhorar sua pontuação.';
             }
         }
-    });
+
+        document.addEventListener('click', function (e) {
+            const botao = e.target.closest('.quiz .alter button');
+            if (!botao) return;
+
+            const quiz = botao.closest('.quiz');
+            const botoes = quiz.querySelectorAll('.alter button');
+            const resultado = quiz.querySelector('p[id^="resultado"]');
+            const acertou = botao.getAttribute('data-correta') === 'true';
+
+            botoes.forEach((btn) => {
+                btn.classList.remove('correta', 'incorreta');
+                btn.style.removeProperty('background');
+                btn.style.removeProperty('background-color');
+                btn.style.removeProperty('border-color');
+                btn.style.removeProperty('color');
+            });
+
+            if (acertou) {
+                botao.classList.add('correta');
+                botao.style.setProperty('background-color', '#16a34a', 'important');
+                botao.style.setProperty('border-color', '#4ade80', 'important');
+                botao.style.setProperty('color', '#ffffff', 'important');
+                if (resultado) {
+                    resultado.textContent = 'Resposta correta!';
+                    resultado.style.color = '#4ade80';
+                }
+            } else {
+                botao.classList.add('incorreta');
+                botao.style.setProperty('background-color', '#dc2626', 'important');
+                botao.style.setProperty('border-color', '#f87171', 'important');
+                botao.style.setProperty('color', '#ffffff', 'important');
+                if (resultado) {
+                    resultado.textContent = 'Resposta incorreta. Tente novamente!';
+                    resultado.style.color = '#f87171';
+                }
+            }
+
+            respostasPorQuiz.set(quiz, acertou);
+            atualizarPlacar();
+        });
+
+        btnReiniciarQuiz.addEventListener('click', function () {
+            respostasPorQuiz.clear();
+            quizzes.forEach((quiz) => {
+                quiz.querySelectorAll('.alter button').forEach((btn) => {
+                    btn.classList.remove('correta', 'incorreta');
+                    btn.style.removeProperty('background');
+                    btn.style.removeProperty('background-color');
+                    btn.style.removeProperty('border-color');
+                    btn.style.removeProperty('color');
+                });
+                const resultado = quiz.querySelector('p[id^="resultado"]');
+                if (resultado) {
+                    resultado.textContent = '';
+                }
+            });
+            atualizarPlacar();
+            document.getElementById('des').scrollIntoView({ behavior: 'smooth' });
+        });
     </script>
 </body>
 
