@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width='device-width', initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ODS 14</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -52,16 +51,12 @@
 
     <div class="est">
         <div class="ests">
-        
-                <h2>71%</h2>
-                <p>da superfície da Terra é coberta por água</p>
-            </div>
-            <div class="ests">
-            
-                    <h2>17 ODS</h2>
-                    <p>um plano global para um futuro melhor</p>
-                </div>
-            </div>
+            <h2>71%</h2>
+            <p>da superfície da Terra é coberta por água</p>
+        </div>
+        <div class="ests">
+            <h2>17 ODS</h2>
+            <p>um plano global para um futuro melhor</p>
         </div>
     </div>
 
@@ -178,57 +173,146 @@
     <div class="par">
         <h3>APRENDA BRINCANDO</h3>
         <h2>Desafio do oceano🌊</h2>
-        <p>Teste o que você aprendeu sobre a ODS 14</p>
+        <p>Teste o que você aprendeu sobre a ODS 14 — escolha uma resposta para descobrir!</p>
     </div>
 
+    <!-- Quiz 1 -->
     <div class="quiz" id="des">
         <h2>Qual é o principal objetivo da ODS 14?</h2>
         <div class="alter">
-            <button onclick="verificarResposta(this, false)">
+            <button data-correta="false">
                 Aumentar a exploração dos recursos marinhos.
             </button>
-            <button onclick="verificarResposta(this, false)">
+            <button data-correta="true">
                 Conservar e utilizar sustentavelmente os oceanos e mares.
             </button>
-            <button onclick="verificarResposta(this, false)">
+            <button data-correta="false">
                 Proibir todas as atividades humanas nas praias.
             </button>
         </div>
-        <p id="resultado">Escolha uma resposta para descobrir!</p>
+        <p id="resultado"></p>
     </div>
 
-<footer class="rodape">
-    <div class="rodape-conteudo">
-
-        <div class="rodape-logo">
-            <h2>🌊 ODS 14</h2>
-            <h3>Vida na Água</h3>
-            <p>Proteger os oceanos é preservar a vida que conecta o nosso planeta.</p>
+    <!-- Quiz 2 -->
+    <div class="quiz" id="des-2">
+        <h2>Qual porcentagem aproximada da superfície da Terra é coberta por água?</h2>
+        <div class="alter">
+            <button data-correta="false">
+                Cerca de 50% da superfície.
+            </button>
+            <button data-correta="true">
+                Cerca de 71% da superfície.
+            </button>
+            <button data-correta="false">
+                Cerca de 90% da superfície.
+            </button>
         </div>
-
-        <div class="rodape-links">
-            <h3>Navegação</h3>
-            <a href="#obj">Conheça o objetivo</a>
-            <a href="#ajudar">Como ajudar</a>
-            <a href="#desafio">Desafio</a>
-        </div>
-
-        <div class="rodape-contato">
-            <h3>Minhas informações</h3>
-            <p><strong>Nome:</strong> Sofia Oliveira Silva</p>
-
-            
-            <p><strong>E-mail:</strong> sofiamps444@gmail.com</p>
-        </div>
-
+        <p id="resultado-2"></p>
     </div>
 
-    <div class="rodape-final">
-        <p>🌎 Cuidar dos oceanos é cuidar do nosso futuro.</p>
-        <span>© 2026 • ODS 14 — Vida na Água</span>
+    <!-- Quiz 3 -->
+    <div class="quiz" id="des-3">
+        <h2>Qual atitude do dia a dia ajuda a reduzir o impacto nos oceanos mesmo longe da praia?</h2>
+        <div class="alter">
+            <button data-correta="true">
+                Reduzir plásticos descartáveis e descartar o lixo corretamente.
+            </button>
+            <button data-correta="false">
+                Usar mais embalagens descartáveis para facilitar a limpeza.
+            </button>
+            <button data-correta="false">
+                Descartar resíduos comuns em rios ou terrenos abertos.
+            </button>
+        </div>
+        <p id="resultado-3"></p>
     </div>
-</footer>
 
+    <!-- Quiz 4 -->
+    <div class="quiz" id="des-4">
+        <h2>O que acontece quando há pesca excessiva e degradação dos recifes de coral?</h2>
+        <div class="alter">
+            <button data-correta="false">
+                A biodiversidade marinha aumenta rapidamente.
+            </button>
+            <button data-correta="false">
+                Não há efeito sobre outras espécies do oceano.
+            </button>
+            <button data-correta="true">
+                Espécies são ameaçadas e o equilíbrio dos ecossistemas marinhos é afetado.
+            </button>
+        </div>
+        <p id="resultado-4"></p>
+    </div>
 
+    <footer class="rodape">
+        <div class="rodape-conteudo">
+
+            <div class="rodape-logo">
+                <h2>🌊 ODS 14</h2>
+                <h3>Vida na Água</h3>
+                <p>Proteger os oceanos é preservar a vida que conecta o nosso planeta.</p>
+            </div>
+
+            <div class="rodape-links">
+                <h3>Navegação</h3>
+                <a href="#obj">Conheça o objetivo</a>
+                <a href="#ajudar">Como ajudar</a>
+                <a href="#des">Desafio</a>
+            </div>
+
+            <div class="rodape-contato">
+                <h3>Minhas informações</h3>
+                <p><strong>Nome:</strong> Sofia Oliveira Silva</p>
+                <p><strong>E-mail:</strong> sofiamps444@gmail.com</p>
+            </div>
+
+        </div>
+
+        <div class="rodape-final">
+            <p>🌎 Cuidar dos oceanos é cuidar do nosso futuro.</p>
+            <span>© 2026 • ODS 14 — Vida na Água</span>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('click', function (e) {
+        const botao = e.target.closest('.quiz .alter button');
+        if (!botao) return;
+
+        const quiz = botao.closest('.quiz');
+        const botoes = quiz.querySelectorAll('.alter button');
+        const resultado = quiz.querySelector('p[id^="resultado"]');
+        const acertou = botao.getAttribute('data-correta') === 'true';
+
+        botoes.forEach((btn) => {
+            btn.classList.remove('correta', 'incorreta');
+            btn.style.removeProperty('background');
+            btn.style.removeProperty('background-color');
+            btn.style.removeProperty('border-color');
+            btn.style.removeProperty('color');
+        });
+
+        if (acertou) {
+            botao.classList.add('correta');
+            botao.style.setProperty('background-color', '#16a34a', 'important');
+            botao.style.setProperty('border-color', '#4ade80', 'important');
+            botao.style.setProperty('color', '#ffffff', 'important');
+            if (resultado) {
+                resultado.textContent = 'Resposta correta!';
+                resultado.style.color = '#4ade80';
+            }
+        } else {
+            botao.classList.add('incorreta');
+            botao.style.setProperty('background-color', '#dc2626', 'important');
+            botao.style.setProperty('border-color', '#f87171', 'important');
+            botao.style.setProperty('color', '#ffffff', 'important');
+            if (resultado) {
+                resultado.textContent = 'Resposta incorreta. Tente novamente!';
+                resultado.style.color = '#f87171';
+            }
+        }
+    });
+    </script>
 </body>
+
 </html>
